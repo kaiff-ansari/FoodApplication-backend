@@ -12,4 +12,8 @@ public interface CategoryService {
     public List<Category> getAllCategories();
 
     Category getCategoryById(Long categoryId);
+
+    void deleteCategoryById(Long categoryId);
+
+    Category updateCategory(Long categoryId, Category category);
 }
