@@ -38,4 +38,24 @@ public class CategoryServiceImpl implements CategoryService {
        return categoryRepository.findById(categoryId).orElseThrow(
                 () -> new RuntimeException("Category is not exists "));
     }
+
+    @Override
+    public void deleteCategoryById(Long categoryId) {
+
+       Category category =  categoryRepository.findById(categoryId).orElseThrow(
+                ()-> new RuntimeException("category does not exits by category Id"));
+
+        categoryRepository.delete(category);
+    }
+
+    @Override
+    public Category updateCategory(Long categoryId, Category category) {
+
+        Category category1 =  categoryRepository.findById(categoryId).orElseThrow(
+                ()-> new RuntimeException("category does not exits by category Id"));
+
+        category1.setCategoryName(category.getCategoryName());
+       return categoryRepository.save(category1);
+
+    }
 }
