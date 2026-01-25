@@ -5,8 +5,11 @@ import com.food.applicationBackend.models.Food;
 import com.food.applicationBackend.repository.CategoryRepository;
 import com.food.applicationBackend.repository.FoodRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
 
 @Service
@@ -17,6 +20,12 @@ public class FoodServiceImpl implements FoodService {
 
     @Autowired
     private CategoryRepository categoryRepository;
+
+   @Autowired
+   private FileService fileService;
+
+    @Value("${project.image}")
+    private String path;
     @Override
     public Food addProduct(Long categoryId, Food food) {
 
@@ -46,4 +55,43 @@ public class FoodServiceImpl implements FoodService {
 
         return foodRepository.findAll();
     }
+
+    @Override
+    public void deleteFood(Long foodId) {
+
+      Food food =  foodRepository.findById(foodId).orElseThrow(
+                ()-> new RuntimeException("food is not exits "));
+
+      foodRepository.delete(food);
+    }
+
+    @Override
+    public Food updateFoodById(Long foodId, Food food) {
+
+        Food food1 =  foodRepository.findById(foodId).orElseThrow(
+                ()-> new RuntimeException("food is not exits "));
+
+
+
+        food1.setFoodName(food.getFoodName());
+        food1.setDescription(food.getDescription());
+        food1.setImage(food.getImage());
+        food1.setPrice(food.getPrice());
+        return foodRepository.save(food1);
+
+
+
+    }
+
+    @Override
+    public Food updateProductImage(Long foodId, MultipartFile image) throws IOException {
+
+        Food food = foodRepository.findById(foodId).orElseThrow(
+                ()-> new RuntimeException("Food does not exist with"));
+
+        String filename = fileService.uploadImage(path,image);
+        food.setImage(filename);
+       return foodRepository.save(food);
+    }
+
 }
