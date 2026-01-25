@@ -148,6 +148,11 @@ public class AuthController {
        return new ResponseEntity<>(response,HttpStatus.OK);
     }
 
+    @PostMapping("/logout")
+    public ResponseEntity<String> logout() {
+        return ResponseEntity.ok("Logout successful");
+    }
+
 
 
 }
