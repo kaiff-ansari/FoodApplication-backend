@@ -73,26 +73,45 @@ public class UserDetailsImpl implements UserDetails {
         return username;
     }
 
+    // @Override
+    // public boolean isAccountNonExpired() {
+    //     return UserDetails.super.isAccountNonExpired();
+    // }
+
+    // @Override
+    // public boolean isAccountNonLocked() {
+    //     return UserDetails.super.isAccountNonLocked();
+    // }
+
+    // @Override
+    // public boolean isCredentialsNonExpired() {
+    //     return UserDetails.super.isCredentialsNonExpired();
+    // }
+
+    // @Override
+    // public boolean isEnabled() {
+    //     return UserDetails.super.isEnabled();
+    // }
+    
     @Override
     public boolean isAccountNonExpired() {
-        return UserDetails.super.isAccountNonExpired();
+        return true; // or use a field like accountNonExpired
     }
 
     @Override
     public boolean isAccountNonLocked() {
-        return UserDetails.super.isAccountNonLocked();
+        return true; // or use a field like accountNonLocked
     }
 
     @Override
     public boolean isCredentialsNonExpired() {
-        return UserDetails.super.isCredentialsNonExpired();
+        return true; // or use a field like credentialsNonExpired
     }
 
     @Override
     public boolean isEnabled() {
-        return UserDetails.super.isEnabled();
+        return true; // or use a field like enabled
     }
-
     @Override
     public boolean equals(Object o){
         if(this == o)
