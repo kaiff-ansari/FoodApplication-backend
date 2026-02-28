@@ -121,7 +121,7 @@ public class SecurityConfig {
             Set<Role> adminRoles = Set.of(userRole, adminRole);
 
 
-            // Create users if not already present
+
             if (!userRepository.existsByUserName("user1")) {
                 User user1 = new User("user1", "user1@example.com", passwordEncoder.encode("password1"));
                 userRepository.save(user1);
@@ -134,7 +134,7 @@ public class SecurityConfig {
                 userRepository.save(admin);
             }
 
-            // Update roles for existing users
+
             userRepository.findByUserName("user1").ifPresent(user -> {
                 user.setRoles(userRoles);
                 userRepository.save(user);

@@ -1,5 +1,7 @@
 package com.food.applicationBackend.service;
 
+import com.food.applicationBackend.exception.APIException;
+import com.food.applicationBackend.exception.ResourceNotFoundException;
 import com.food.applicationBackend.models.Category;
 import com.food.applicationBackend.repository.CategoryRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,7 +21,7 @@ public class CategoryServiceImpl implements CategoryService {
 
        if (category1 != null){
 
-           throw new RuntimeException("Category is " + category1 + " already exists ");
+           throw new APIException("Category with the name " + category.getCategoryName() + " already exist");
 
        }
 
@@ -29,21 +31,27 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public List<Category> getAllCategories() {
 
-        return categoryRepository.findAll();
+        List<Category> categories = categoryRepository.findAll();
+
+        if (categories.isEmpty()){
+            throw new APIException("No category created till know ");
+        }
+        return categories;
     }
 
     @Override
     public Category getCategoryById(Long categoryId) {
 
        return categoryRepository.findById(categoryId).orElseThrow(
-                () -> new RuntimeException("Category is not exists "));
+               ()-> new ResourceNotFoundException("Category", "categoryId",categoryId));
+
     }
 
     @Override
     public void deleteCategoryById(Long categoryId) {
 
        Category category =  categoryRepository.findById(categoryId).orElseThrow(
-                ()-> new RuntimeException("category does not exits by category Id"));
+               ()-> new ResourceNotFoundException("Category", "categoryId",categoryId));
 
         categoryRepository.delete(category);
     }
@@ -52,7 +60,7 @@ public class CategoryServiceImpl implements CategoryService {
     public Category updateCategory(Long categoryId, Category category) {
 
         Category category1 =  categoryRepository.findById(categoryId).orElseThrow(
-                ()-> new RuntimeException("category does not exits by category Id"));
+                ()-> new ResourceNotFoundException("Category", "categoryId",categoryId));
 
         category1.setCategoryName(category.getCategoryName());
        return categoryRepository.save(category1);

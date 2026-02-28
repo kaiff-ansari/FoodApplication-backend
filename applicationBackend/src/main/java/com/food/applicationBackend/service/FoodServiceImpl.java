@@ -1,5 +1,7 @@
 package com.food.applicationBackend.service;
 
+import com.food.applicationBackend.exception.APIException;
+import com.food.applicationBackend.exception.ResourceNotFoundException;
 import com.food.applicationBackend.models.Category;
 import com.food.applicationBackend.models.Food;
 import com.food.applicationBackend.repository.CategoryRepository;
@@ -30,14 +32,14 @@ public class FoodServiceImpl implements FoodService {
     public Food addProduct(Long categoryId, Food food) {
 
        Category category = categoryRepository.findById(categoryId).orElseThrow(
-                ()-> new RuntimeException("Category does not exists please add category "));
+                ()-> new ResourceNotFoundException("Category", "categoryId", categoryId));
 
 
         boolean exists = foodRepository
                 .existsByFoodNameIgnoreCaseAndCategoryCategoryId(food.getFoodName(), categoryId);
 
         if (exists){
-            throw new RuntimeException("Food is already exits by " + food + " with this is " + category);
+            throw new APIException("Food is already exits by " + food + " with this is " + category);
         }
 
         Food food1 = new Food();
@@ -53,6 +55,11 @@ public class FoodServiceImpl implements FoodService {
     @Override
     public List<Food> getAllProducts() {
 
+        List<Food> foodList = foodRepository.findAll();
+
+        if (foodList.isEmpty()){
+            throw new APIException(" No food till now");
+        }
         return foodRepository.findAll();
     }
 
@@ -60,7 +67,7 @@ public class FoodServiceImpl implements FoodService {
     public void deleteFood(Long foodId) {
 
       Food food =  foodRepository.findById(foodId).orElseThrow(
-                ()-> new RuntimeException("food is not exits "));
+                ()-> new ResourceNotFoundException("Food", "foodId",foodId));
 
       foodRepository.delete(food);
     }
@@ -69,7 +76,7 @@ public class FoodServiceImpl implements FoodService {
     public Food updateFoodById(Long foodId, Food food) {
 
         Food food1 =  foodRepository.findById(foodId).orElseThrow(
-                ()-> new RuntimeException("food is not exits "));
+                ()-> new ResourceNotFoundException("Food", "foodId",foodId));
 
 
 
@@ -87,7 +94,7 @@ public class FoodServiceImpl implements FoodService {
     public Food updateProductImage(Long foodId, MultipartFile image) throws IOException {
 
         Food food = foodRepository.findById(foodId).orElseThrow(
-                ()-> new RuntimeException("Food does not exist with"));
+                ()-> new ResourceNotFoundException("Food", "foodId",foodId));
 
         String filename = fileService.uploadImage(path,image);
         food.setImage(filename);
