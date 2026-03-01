@@ -1,19 +1,23 @@
 package com.food.applicationBackend.service;
 
 import com.food.applicationBackend.models.Category;
+import com.food.applicationBackend.payload.CategoryDTO;
+import com.food.applicationBackend.payload.CategoryResponse;
 
 import java.util.List;
 
 public interface CategoryService {
 
 
-    public Category createCategory(Category category);
+    public CategoryDTO createCategory(CategoryDTO categoryDTO);
 
-    public List<Category> getAllCategories();
+    public CategoryResponse getAllCategories(Integer pageNumber, Integer pageSize, String sortBy, String sortOrder);
 
-    Category getCategoryById(Long categoryId);
+    CategoryDTO getCategoryById(Long categoryId);
 
-    void deleteCategoryById(Long categoryId);
+    CategoryDTO deleteCategoryById(Long categoryId);
 
-    Category updateCategory(Long categoryId, Category category);
+    CategoryDTO updateCategory(Long categoryId, CategoryDTO categoryDTO);
+
+
 }
